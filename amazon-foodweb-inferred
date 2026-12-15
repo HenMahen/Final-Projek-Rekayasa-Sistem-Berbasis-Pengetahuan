@@ -1,0 +1,976 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://rsbp.its.ac.id/ontologies/amazon-foodweb-inferred#"
+     xml:base="http://rsbp.its.ac.id/ontologies/amazon-foodweb-inferred"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:amazon-foodweb="http://rsbp.its.ac.id/ontologies/amazon-foodweb#">
+    <owl:Ontology rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb-inferred">
+        <rdfs:comment xml:lang="id">Ontologi hasil inferensi domain jaring-jaring makanan dan ketahanan ekosistem Hutan Hujan Amazon.</rdfs:comment>
+        <rdfs:label xml:lang="id">Ontologi Jaring-Jaring Makanan Hutan Hujan Amazon (FP RSBP 2026)</rdfs:label>
+    </owl:Ontology>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#berkompetisiPakanDengan">
+        <owl:inverseOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#berkompetisiPakanDengan"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#dikecualikanDariDietMurni">
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#dimakanOleh">
+        <rdfs:subPropertyOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#mengalirkanEnergiKe"/>
+        <owl:inverseOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#memangsa"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#memangsa">
+        <rdfs:subPropertyOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#menerimaEnergiDari"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#mendaurUlangNutrisiUntuk">
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#menempatiTingkatTrofikUtama">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#menerimaEnergiDari">
+        <owl:inverseOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#mengalirkanEnergiKe"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#mengalirkanEnergiKe">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#terancamOleh">
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:range rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AncamanEkologis"/>
+    </owl:ObjectProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#entityId">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#keteranganEkologis">
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#namaOrganisme">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#polaMakan">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#rentanKekeringanApi">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="id">Dikosongkan pada WildFigTree, LianaVine, dan AmazonFruitBat untuk uji OWA (CQ8).</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#statusPredatorAlami">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#tingkatTrofikAngka">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#zonaHabitat">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AncamanEkologis">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#FaktorLingkungan"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#FaktorLingkungan">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <owl:disjointWith rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon">
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OmnivoraLintasTrofik">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#polaMakan"/>
+                        <owl:hasValue>Omnivore</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeTerancam">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#terancamOleh"/>
+                        <owl:someValuesFrom rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AncamanEkologis"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#polaMakan"/>
+                <owl:hasValue>Decomposer</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#menerimaEnergiDari"/>
+                        <owl:someValuesFrom rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#statusPredatorAlami"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#polaMakan"/>
+                <owl:hasValue>Autotroph</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <owl:disjointWith rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanMerambatAlga"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanMerambatAlga">
+        <rdfs:subClassOf rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+    </owl:Class>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanMerambatAlga"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND08</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Alga perairan sungai Amazon (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonAlgae</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonEarthworm">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+        <amazon-foodweb:mendaurUlangNutrisiUntuk rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+        <amazon-foodweb:entityId>IND32</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Cacing tanah pengurai serasah (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonEarthworm</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Decomposer</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonFruitBat">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+        <amazon-foodweb:entityId>IND14</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Kelelawar pemakan buah (data api belum dicatat - CQ8)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonFruitBat</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonTreeFrog"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:entityId>IND16</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Belalang pemakan dedaunan semak</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonGrasshopper</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Understory</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonTreeFrog"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LeafcutterAnt"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PoisonDartFrog"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:entityId>IND05</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Semak hutan hujan lapisan bawah (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonShrub</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Understory</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonTreeFrog">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+        <amazon-foodweb:entityId>IND19</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Katak pohon pemakan serangga &amp; belalang</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>AmazonTreeFrog</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Understory</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+        <amazon-foodweb:entityId>IND27</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Buaya puncak ekosistem sungai Amazon (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>BlackCaiman</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:memangsa rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LianaVine"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:entityId>IND26</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Ular pembelit besar pemangsa monyet, burung, dan mamalia sedang (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>BoaConstrictor</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Understory</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeTerancam"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:terancamOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Deforestation"/>
+        <amazon-foodweb:entityId>IND02</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Penghasil kacang Amazon, penopang ekosistem (WWF UK)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>BrazilNutTree</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:dimakanOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:dimakanOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND12</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Tapir pemakan daun, semak, dan tumbuhan air (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>BrazilianTapir</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND13</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Hewan pengerat semi-akuatik pemakan rumput/alga</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Capybara</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#CecropiaTree">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ThreeToedSloth"/>
+        <amazon-foodweb:entityId>IND04</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Pohon pakan utama kungkang (sloth)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>CecropiaTree</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Deforestation">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AncamanEkologis"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#FaktorLingkungan"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <amazon-foodweb:entityId>IND35</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Penggundulan hutan pemicu titik kritis ekosistem (Foodtank.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Deforestation</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>NonBiotic</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonFruitBat"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonTreeFrog"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree"/>
+        <amazon-foodweb:entityId>IND22</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Ular pohon pemangsa kelelawar dan burung kecil</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>EmeraldTreeBoa</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ForestFire2019">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AncamanEkologis"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#FaktorLingkungan"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <amazon-foodweb:entityId>IND34</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Kebakaran hutan besar Amazon 2019 akibat kekeringan &amp; deforestasi (Amazonaid.org)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>ForestFire2019</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>NonBiotic</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OmnivoraLintasTrofik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:dikecualikanDariDietMurni rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+        <amazon-foodweb:entityId>IND18</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>EXCEPTION: Berang-berang sungai pemakan ikan/krustasea &amp; tumbuhan air (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>GiantRiverOtter</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Omnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+        <amazon-foodweb:entityId>IND29</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Predator puncak perairan memangsa kapibara dan berang-berang sungai</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>GreenAnaconda</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:memangsa rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#CecropiaTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LianaVine"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ThreeToedSloth"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:entityId>IND28</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Elang puncak pemangsa kungkang, makaw, dan monyet</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>HarpyEagle</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+        <amazon-foodweb:memangsa rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Ocelot"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND24</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Predator puncak Amazon memangsa tapir, kapibara, caiman (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Jaguar</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeTerancam"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonFruitBat"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#RainforestTermite"/>
+        <amazon-foodweb:terancamOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ForestFire2019"/>
+        <amazon-foodweb:entityId>IND01</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Pohon raksasa kanopi Amazon (Ceiba pentandra)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>KapokTree</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LeafcutterAnt">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PoisonDartFrog"/>
+        <amazon-foodweb:entityId>IND15</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Semut pemotong daun &amp; pengurai materi tanaman (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>LeafcutterAnt</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LianaVine">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanMerambatAlga"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:entityId>IND07</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Tumbuhan merambat kanopi (data api belum dicatat - CQ8)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>LianaVine</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Ocelot">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND23</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Kucing hutan menengah pemangsa pengerat &amp; burung</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Ocelot</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OmnivoraLintasTrofik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:dikecualikanDariDietMurni rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+        <amazon-foodweb:entityId>IND21</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>EXCEPTION: Ikan sungai pemakan daging &amp; biji/buah jatuh</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Piranha</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Omnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Riverine</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PoisonDartFrog">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LeafcutterAnt"/>
+        <amazon-foodweb:entityId>IND20</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Katak panah beracun pemakan semut &amp; serangga kecil (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>PoisonDartFrog</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenTersier"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PredatorPuncak"/>
+        <amazon-foodweb:berkompetisiPakanDengan rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:memangsa rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+        <amazon-foodweb:entityId>IND25</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Predator puncak memangsa rusa, tapir muda, monyet (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Puma</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Carnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#RainforestTermite">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+        <amazon-foodweb:mendaurUlangNutrisiUntuk rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree"/>
+        <amazon-foodweb:entityId>IND33</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Rayap pengurai kayu mati (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>RainforestTermite</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Decomposer</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanMerambatAlga"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+        <amazon-foodweb:entityId>IND06</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Tumbuhan rotan merambat (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>Rattan</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Understory</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+        <amazon-foodweb:mendaurUlangNutrisiUntuk rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Ocelot"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+        <amazon-foodweb:entityId>IND30</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Jamur pengurai kayu dan bangkai (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>SaprotrophicFungi</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Decomposer</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeTerancam"/>
+        <amazon-foodweb:dimakanOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:dimakanOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:terancamOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ForestFire2019"/>
+        <amazon-foodweb:entityId>IND09</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Burung makaw pemakan buah &amp; biji (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>ScarletMacaw</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SoilBacteria">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+        <amazon-foodweb:mendaurUlangNutrisiUntuk rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree"/>
+        <amazon-foodweb:entityId>IND31</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Bakteri tanah pengurai nutrisi organik (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>SoilBacteria</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Decomposer</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>ForestFloor</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OmnivoraLintasTrofik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:dikecualikanDariDietMurni rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LianaVine"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:entityId>IND17</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>EXCEPTION: Kelas KonsumenPrimer namun berpola makan Omnivore (buah + serangga)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>SpiderMonkey</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Omnivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ThreeToedSloth">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeTerancam"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#CecropiaTree"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:terancamOleh rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Deforestation"/>
+        <amazon-foodweb:entityId>IND11</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Kungkang pemakan daun pohon Cecropia (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>ThreeToedSloth</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TocoToucan">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <amazon-foodweb:menerimaEnergiDari rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        <amazon-foodweb:entityId>IND10</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Burung tukan pemakan buah-buahan kanopi (weebly.com)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>TocoToucan</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Herbivore</amazon-foodweb:polaMakan>
+        <amazon-foodweb:rentanKekeringanApi rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</amazon-foodweb:rentanKekeringanApi>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree">
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KomponenEkosistemAmazon"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#OrganismeBiotik"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        <rdf:type rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TumbuhanBerkayu"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+        <amazon-foodweb:mengalirkanEnergiKe rdf:resource="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TocoToucan"/>
+        <amazon-foodweb:entityId>IND03</amazon-foodweb:entityId>
+        <amazon-foodweb:keteranganEkologis>Pohon ara liar penghasil buah utama primata &amp; burung (data api belum dicatat - CQ8)</amazon-foodweb:keteranganEkologis>
+        <amazon-foodweb:namaOrganisme>WildFigTree</amazon-foodweb:namaOrganisme>
+        <amazon-foodweb:polaMakan>Autotroph</amazon-foodweb:polaMakan>
+        <amazon-foodweb:statusPredatorAlami rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</amazon-foodweb:statusPredatorAlami>
+        <amazon-foodweb:tingkatTrofikAngka rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</amazon-foodweb:tingkatTrofikAngka>
+        <amazon-foodweb:zonaHabitat>Canopy</amazon-foodweb:zonaHabitat>
+    </owl:NamedIndividual>
+
+    <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenPrimer">
+    </rdf:Description>
+    <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KonsumenSekunder">
+    </rdf:Description>
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Konsumen"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Pengurai"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ProdusenPrimer"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonAlgae"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonEarthworm"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonFruitBat"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonGrasshopper"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonShrub"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#AmazonTreeFrog"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BlackCaiman"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BoaConstrictor"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilNutTree"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#BrazilianTapir"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Capybara"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#CecropiaTree"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Deforestation"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#EmeraldTreeBoa"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ForestFire2019"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GiantRiverOtter"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#GreenAnaconda"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#HarpyEagle"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Jaguar"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#KapokTree"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LeafcutterAnt"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#LianaVine"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Ocelot"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Piranha"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#PoisonDartFrog"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Puma"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#RainforestTermite"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#Rattan"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SaprotrophicFungi"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ScarletMacaw"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SoilBacteria"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#SpiderMonkey"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#ThreeToedSloth"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#TocoToucan"/>
+            <rdf:Description rdf:about="http://rsbp.its.ac.id/ontologies/amazon-foodweb#WildFigTree"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
