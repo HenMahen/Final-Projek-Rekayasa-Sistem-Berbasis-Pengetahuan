@@ -1,0 +1,10 @@
+# Catatan belajar & panduan lokal (tidak ikut di-push)
+learning.md
+PANDUAN_PENGUJIAN.md
+
+# File ekspor sementara Protege & lock file Office
+amazon_foodweb_inferred.owl
+~$*
+*.tmp
+.DS_Store
+Thumbs.db

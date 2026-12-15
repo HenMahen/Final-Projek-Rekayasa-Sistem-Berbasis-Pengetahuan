@@ -1,0 +1,330 @@
+#######################################################################
+# FP RSBP 2026 - Amazon Rainforest Food Web (Pasangan B)
+# Model 1: Ontologi (Protege + SPARQL) - Kumpulan Query SPARQL & Hasil
+# ---------------------------------------------------------------------
+# File ontologi : amazon_foodweb.owl
+# Namespace     : PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+#
+# PENTING (Cara Menjalankan di Protege 5.x):
+#   1. Jalankan Reasoner terlebih dahulu: Reasoner -> HermiT / Pellet -> Start reasoner.
+#   2. Gunakan tab "Snap SPARQL Query" (Window -> Views -> Query views -> Snap SPARQL Query)
+#      agar query membaca HASIL INFERENSI reasoner (Transitive, Symmetric, Inverse,
+#      Defined Class).
+#   3. Alternatif jika hanya memakai tab bawaan "SPARQL Query" (yang membaca graf
+#      asserted saja): lakukan File -> Export inferred axioms as ontology...
+#      (centang SubClass, Class assertions, Object property assertions), lalu buka
+#      file hasil ekspor tersebut dan jalankan query di tab "SPARQL Query".
+#
+# Fitur SPARQL yang tercakup (syarat minimum FP):
+#   - FILTER         : CQ3, CQ5, CQ6, CQ8
+#   - OPTIONAL       : CQ1, CQ5, CQ7, CQ8
+#   - BOUND / negasi : CQ7, CQ8 (!BOUND)
+#   - UNION          : CQ2, CQ5, CQ7
+#   - ORDER BY       : CQ1 - CQ9
+#######################################################################
+
+
+# =====================================================================
+# CQ1 (Fakta + Class Inheritance)
+# Organisme apa saja yang termasuk ke dalam kelompok ProdusenPrimer
+# beserta zonaHabitat dan fungsi ekologisnya?
+# ---------------------------------------------------------------------
+# Mekanisme: Semua 8 produsen merupakan anggota subclass (TumbuhanBerkayu
+# atau TumbuhanMerambatAlga). Query memakai rdfs:subClassOf* (berjalan di
+# kedua tab: SPARQL biasa maupun Snap SPARQL).
+# Hasil (8 baris):
+#   Canopy     | BrazilNutTree | TumbuhanBerkayu
+#   Canopy     | CecropiaTree  | TumbuhanBerkayu
+#   Canopy     | KapokTree     | TumbuhanBerkayu
+#   Canopy     | LianaVine     | TumbuhanMerambatAlga
+#   Canopy     | WildFigTree   | TumbuhanBerkayu
+#   Riverine   | AmazonAlgae   | TumbuhanMerambatAlga
+#   Understory | AmazonShrub   | TumbuhanBerkayu
+#   Understory | Rattan        | TumbuhanMerambatAlga
+# =====================================================================
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX afw:  <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?zonaHabitat ?produsen ?kelasSpesifik ?fungsiEkologis
+WHERE {
+  ?produsen rdf:type ?kelasSpesifik .
+  ?kelasSpesifik rdfs:subClassOf* afw:ProdusenPrimer .
+  FILTER (?kelasSpesifik != afw:ProdusenPrimer)
+  ?produsen afw:zonaHabitat ?zonaHabitat .
+  OPTIONAL { ?produsen afw:keteranganEkologis ?fungsiEkologis . }
+}
+ORDER BY ?zonaHabitat ?produsen
+
+
+# =====================================================================
+# CQ2 (Fakta + Inferensi Inverse Property: dimakanOleh <-> memangsa)
+# Spesies apa saja yang menjadi pemangsa langsung dari BrazilianTapir
+# dan ScarletMacaw?
+# ---------------------------------------------------------------------
+# Mekanisme (Versi Reasoned / Snap SPARQL):
+#   Dalam amazon_foodweb.owl TIDAK ADA satu pun triple afw:memangsa yang
+#   ditulis manual; hanya afw:dimakanOleh (REL35-REL38). Karena
+#   afw:memangsa owl:inverseOf afw:dimakanOleh, reasoner menginferensi
+#   afw:memangsa secara otomatis!
+#   Menggunakan UNION untuk menggabungkan kedua mangsa.
+# Hasil (4 baris):
+#   BrazilianTapir | Jaguar
+#   BrazilianTapir | Puma
+#   ScarletMacaw   | BoaConstrictor
+#   ScarletMacaw   | HarpyEagle
+# =====================================================================
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?mangsa ?pemangsaLangsung
+WHERE {
+  {
+    ?pemangsaLangsung afw:memangsa ?mangsa .
+    FILTER (?mangsa = afw:BrazilianTapir)
+  }
+  UNION
+  {
+    ?pemangsaLangsung afw:memangsa ?mangsa .
+    FILTER (?mangsa = afw:ScarletMacaw)
+  }
+}
+ORDER BY ?mangsa ?pemangsaLangsung
+
+# --- CQ2 (Versi Asserted / tab SPARQL biasa tanpa ekspor inferensi) ---
+# Menggunakan inverse path ^afw:dimakanOleh langsung pada graf asserted:
+# PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+# SELECT DISTINCT ?mangsa ?pemangsaLangsung
+# WHERE {
+#   { ?pemangsaLangsung ^afw:dimakanOleh ?mangsa . FILTER (?mangsa = afw:BrazilianTapir) }
+#   UNION
+#   { ?pemangsaLangsung ^afw:dimakanOleh ?mangsa . FILTER (?mangsa = afw:ScarletMacaw) }
+# }
+# ORDER BY ?mangsa ?pemangsaLangsung
+
+
+# =====================================================================
+# CQ3 (Inferensi - Transitive Property: mengalirkanEnergiKe)
+# Organisme mana saja yang menerima aliran energi secara langsung maupun
+# tidak langsung (transitive) dari WildFigTree dan Rattan hingga ke
+# puncak rantai makanan?
+# ---------------------------------------------------------------------
+# Mekanisme (Versi Reasoned / Snap SPARQL):
+#   Cukup 1 hop (?sumber afw:mengalirkanEnergiKe ?penerima) TANPA operator +.
+#   Karena afw:mengalirkanEnergiKe adalah owl:TransitiveProperty, reasoner
+#   otomatis menurunkan semua penerima tidak langsung!
+# Hasil (9 baris):
+#   Rattan      | BrazilianTapir    (langsung)
+#   Rattan      | Jaguar            (transitif)
+#   Rattan      | Puma              (transitif)
+#   Rattan      | SaprotrophicFungi (transitif)
+#   WildFigTree | BoaConstrictor    (transitif)
+#   WildFigTree | HarpyEagle        (transitif)
+#   WildFigTree | ScarletMacaw      (langsung)
+#   WildFigTree | SpiderMonkey      (langsung)
+#   WildFigTree | TocoToucan        (langsung)
+# =====================================================================
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?sumber ?penerima ?zonaPenerima
+WHERE {
+  ?sumber afw:mengalirkanEnergiKe ?penerima .
+  FILTER (?sumber IN (afw:WildFigTree, afw:Rattan))
+  OPTIONAL { ?penerima afw:zonaHabitat ?zonaPenerima . }
+}
+ORDER BY ?sumber ?penerima
+
+# --- CQ3 (Versi Asserted / tab SPARQL biasa dengan Property Path +) ---
+# PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+# SELECT DISTINCT ?sumber ?penerima ?zonaPenerima
+# WHERE {
+#   ?sumber afw:mengalirkanEnergiKe+ ?penerima .
+#   FILTER (?sumber IN (afw:WildFigTree, afw:Rattan))
+#   OPTIONAL { ?penerima afw:zonaHabitat ?zonaPenerima . }
+# }
+# ORDER BY ?sumber ?penerima
+
+
+# =====================================================================
+# CQ4 (Inferensi - Defined Class: PredatorPuncak)
+# Spesies mana saja yang secara otomatis diklasifikasikan sebagai
+# PredatorPuncak (memangsa/menerima energi dari konsumen lain DAN
+# statusPredatorAlami = true)?
+# ---------------------------------------------------------------------
+# Mekanisme (Wajib Reasoned / Snap SPARQL atau Exported Inferred OWL):
+#   Di amazon_foodweb.owl TIDAK ADA individu yang ditulis manual sebagai
+#   rdf:type afw:PredatorPuncak. Reasoner mengevaluasi aksioma EquivalentTo:
+#     PredatorPuncak EquivalentTo
+#       Konsumen and (menerimaEnergiDari some Konsumen)
+#       and (statusPredatorAlami value true)
+#   Query SPARQL cukup 1 pola (?predator rdf:type afw:PredatorPuncak)
+#   tanpa mengulang logika bisnisnya! (Bandingkan dengan CQ4a di Neo4j).
+# Hasil (6 baris):
+#   BlackCaiman    | Riverine
+#   BoaConstrictor | Understory
+#   GreenAnaconda  | Riverine
+#   HarpyEagle     | Canopy
+#   Jaguar         | ForestFloor
+#   Puma           | ForestFloor
+# =====================================================================
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?predatorPuncak ?zonaHabitat ?statusPredatorAlami
+WHERE {
+  ?predatorPuncak rdf:type afw:PredatorPuncak .
+  ?predatorPuncak afw:zonaHabitat ?zonaHabitat .
+  ?predatorPuncak afw:statusPredatorAlami ?statusPredatorAlami .
+}
+ORDER BY ?predatorPuncak
+
+
+# =====================================================================
+# CQ5 (Pengecualian / Exception - Defined Class OmnivoraLintasTrofik)
+# Organisme mana saja yang memiliki pengecualian (exception) dari aturan
+# kelas konsumen murni karena berpola makan Omnivore?
+# ---------------------------------------------------------------------
+# Mekanisme:
+#   Karena OWL bersifat MONOTONIK (tidak mendukung override default seperti
+#   Neo4j), pengecualian dimodelkan dengan:
+#   (a) Defined Class afw:OmnivoraLintasTrofik (Konsumen & polaMakan="Omnivore")
+#       yang otomatis diinferensi reasoner, DAN
+#   (b) Relasi eksplisit afw:dikecualikanDariDietMurni (REL42-REL44).
+#   Query memakai UNION untuk menggabungkan keduanya + OPTIONAL untuk
+#   menampilkan kelas diet murni yang dikecualikan.
+# Hasil (3 baris):
+#   GiantRiverOtter | Omnivore | KonsumenSekunder
+#   Piranha         | Omnivore | KonsumenSekunder
+#   SpiderMonkey    | Omnivore | KonsumenPrimer
+# =====================================================================
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?organisme ?polaMakan ?dikecualikanDariKelas
+WHERE {
+  {
+    ?organisme rdf:type afw:OmnivoraLintasTrofik .
+  }
+  UNION
+  {
+    ?organisme afw:dikecualikanDariDietMurni ?dikecualikanDariKelas .
+  }
+  ?organisme afw:polaMakan ?polaMakan .
+  FILTER (?polaMakan = "Omnivore")
+  OPTIONAL { ?organisme afw:dikecualikanDariDietMurni ?dikecualikanDariKelas . }
+}
+ORDER BY ?organisme
+
+
+# =====================================================================
+# CQ6 (Inferensi - Symmetric Property: berkompetisiPakanDengan)
+# Spesies predator mana saja yang saling berkompetisi secara dua arah
+# (symmetric) karena memangsa sumber pakan yang sama di zona Riverine?
+# ---------------------------------------------------------------------
+# Mekanisme (Versi Reasoned / Snap SPARQL):
+#   Di file .owl hanya disimpan 1 arah: BlackCaiman -> GreenAnaconda (REL39).
+#   Karena afw:berkompetisiPakanDengan adalah owl:SymmetricProperty,
+#   reasoner otomatis menginferensi arah balik GreenAnaconda -> BlackCaiman!
+# Hasil (2 baris - membuktikan kedua arah terinferensi):
+#   BlackCaiman   | GreenAnaconda | Riverine
+#   GreenAnaconda | BlackCaiman   | Riverine
+# =====================================================================
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?predatorA ?predatorB ?zona
+WHERE {
+  ?predatorA afw:berkompetisiPakanDengan ?predatorB .
+  ?predatorA afw:zonaHabitat ?zona .
+  ?predatorB afw:zonaHabitat ?zonaB .
+  FILTER (?zona = "Riverine" && ?zonaB = "Riverine" && ?predatorA != ?predatorB)
+}
+ORDER BY ?predatorA ?predatorB
+
+
+# =====================================================================
+# CQ7 (Inferensi - Siklus Daur Ulang Nutrisi ke ProdusenPrimer)
+# Organisme pengurai mana saja yang membentuk siklus daur ulang nutrisi
+# (mendaurUlangNutrisiUntuk) dari sisa materi organik kembali ke
+# ProdusenPrimer?
+# ---------------------------------------------------------------------
+# Mekanisme:
+#   Menggabungkan relasi mendaurUlangNutrisiUntuk (Pengurai -> ProdusenPrimer)
+#   dengan OPTIONAL untuk memeriksa apakah pengurai tersebut juga memiliki
+#   aliran energi masuk dari rantai makanan (BOUND(?asalOrganik)).
+# Hasil (4 pengurai):
+#   AmazonEarthworm   -> Rattan        | adaAliranMasuk = false (data input energi belum dicatat)
+#   RainforestTermite -> KapokTree     | adaAliranMasuk = true  (siklus tertutup dari KapokTree)
+#   SaprotrophicFungi -> WildFigTree   | adaAliranMasuk = true  (dari Jaguar / rantai makanan)
+#   SoilBacteria      -> BrazilNutTree | adaAliranMasuk = false (data input energi belum dicatat)
+# =====================================================================
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX afw:  <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?pengurai ?produsenPenerima
+       (BOUND(?asalOrganik) AS ?terhubungAliranEnergiMasuk)
+WHERE {
+  ?pengurai rdf:type afw:Pengurai .
+  ?pengurai afw:mendaurUlangNutrisiUntuk ?produsenPenerima .
+  ?produsenPenerima rdf:type ?kelasProd .
+  ?kelasProd rdfs:subClassOf* afw:ProdusenPrimer .
+  OPTIONAL {
+    { ?asalOrganik afw:mengalirkanEnergiKe ?pengurai . }
+    UNION
+    { ?pengurai afw:menerimaEnergiDari ?asalOrganik . }
+  }
+}
+ORDER BY ?pengurai
+
+
+# =====================================================================
+# CQ8 (Informasi Tidak Lengkap - OWA vs OPTIONAL + !BOUND)
+# Spesies pada zona Canopy mana saja yang belum memiliki catatan atribut
+# kerentanan terhadap ancaman ForestFire (rentanKekeringanApi)?
+# ---------------------------------------------------------------------
+# Mekanisme & Catatan OWA:
+#   Di bawah Open World Assumption (OWA), reasoner OWL TIDAK menyimpulkan
+#   spesies tanpa atribut rentanKekeringanApi sebagai "false" (tidak rentan),
+#   melainkan menganggap statusnya tidak diketahui (unknown).
+#   SPARQL dengan OPTIONAL + FILTER(!BOUND(?statusApi)) memeriksa ketiadaan
+#   fakta yang tersimpan di graf untuk menemukan data yang belum tercatat.
+# Hasil (3 baris):
+#   AmazonFruitBat | KonsumenPrimer
+#   LianaVine      | TumbuhanMerambatAlga
+#   WildFigTree    | TumbuhanBerkayu
+# =====================================================================
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX afw:  <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?spesiesCanopyTanpaDataApi ?kelasSpesifik
+WHERE {
+  ?spesiesCanopyTanpaDataApi rdf:type ?kelasSpesifik .
+  ?kelasSpesifik rdfs:subClassOf* afw:OrganismeBiotik .
+  FILTER (?kelasSpesifik NOT IN (afw:OrganismeBiotik, afw:ProdusenPrimer, afw:Konsumen, afw:KomponenEkosistemAmazon))
+  ?spesiesCanopyTanpaDataApi afw:zonaHabitat "Canopy" .
+  OPTIONAL { ?spesiesCanopyTanpaDataApi afw:rentanKekeringanApi ?statusApi . }
+  FILTER (!BOUND(?statusApi))
+}
+ORDER BY ?spesiesCanopyTanpaDataApi
+
+
+# =====================================================================
+# Q9 (Bonus - Defined Class #3: OrganismeTerancam)
+# Spesies mana saja yang otomatis diklasifikasikan sebagai
+# OrganismeTerancam oleh reasoner?
+# ---------------------------------------------------------------------
+# Hasil (4 baris, Snap SPARQL / Exported Inferred OWL):
+#   BrazilNutTree  | Deforestation
+#   KapokTree      | ForestFire2019
+#   ScarletMacaw   | ForestFire2019
+#   ThreeToedSloth | Deforestation
+# =====================================================================
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX afw: <http://rsbp.its.ac.id/ontologies/amazon-foodweb#>
+
+SELECT DISTINCT ?organismeTerancam ?ancaman
+WHERE {
+  ?organismeTerancam rdf:type afw:OrganismeTerancam .
+  ?organismeTerancam afw:terancamOleh ?ancaman .
+}
+ORDER BY ?organismeTerancam
